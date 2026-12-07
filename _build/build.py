@@ -108,7 +108,7 @@ def business_schema():
         "name": SITE["name"],
         "url": SITE["domain"] + "/",
         "logo": SITE["domain"] + "/assets/img/logo.svg",
-        "image": SITE["domain"] + "/assets/img/logo.svg",
+        "image": SITE["domain"] + "/assets/img/share.png",
         "telephone": SITE["phone_tel"],
         "email": SITE["email"],
         "foundingDate": SITE["founded"],
@@ -121,12 +121,6 @@ def business_schema():
             "addressCountry": SITE["country"],
         },
         "hasMap": SITE["maps_url"],
-        "openingHoursSpecification": [{
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": SITE["opens"],
-            "closes": SITE["closes"],
-        }],
         "areaServed": [{"@type": "City", "name": "Vadodara"}] +
                       [{"@type": "Place", "name": f"{a['name']}, Vadodara"} for a in AREAS],
         "sameAs": same_as,
@@ -196,7 +190,10 @@ def head(title, meta, path, root, schemas, og_type="website"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(meta)}">
 <meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE['domain']}/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(meta)}">
 <meta name="theme-color" content="#0b5ed7">
@@ -342,6 +339,7 @@ def footer(root):
 </div>
 <script src="{BS_JS}" defer></script>
 <script src="{root}assets/js/main.js?v={ver('assets/js/main.js')}" defer></script>
+<script src="/leads/tracking-snippet.js"></script>
 </body>
 </html>
 """
@@ -400,7 +398,7 @@ def trust_strip():
       <div class="col-6 col-md-3"><strong>{SITE['rating']}★</strong><span>{SITE['reviews']}+ Google reviews</span></div>
       <div class="col-6 col-md-3"><strong>Same Day</strong><span>Visits across Vadodara</span></div>
       <div class="col-6 col-md-3"><strong>All Brands</strong><span>Split, window &amp; inverter</span></div>
-      <div class="col-6 col-md-3"><strong>7 Days</strong><span>Open till 11 PM</span></div>
+      <div class="col-6 col-md-3"><strong>Till 11 PM</strong><span>Evening visits available</span></div>
     </div>
   </div>
 </section>"""
@@ -411,7 +409,7 @@ def why_us():
         ("bi-search", "Honest diagnosis", "We find the real fault and only replace what actually needs replacing."),
         ("bi-cash-coin", "Upfront pricing", "You get the cost before work starts. No hidden charges."),
         ("bi-lightning-charge", "Same-day service", "Our Gotri workshop lets us reach most of Vadodara quickly."),
-        ("bi-shield-check", "Service warranty", "Our repair work is covered by a service warranty."),
+        ("bi-shield-check", "Tested before we leave", "We check the cooling with you before the job is closed."),
         ("bi-person-badge", "Trained technicians", "Experienced with split, window, cassette and inverter ACs."),
         ("bi-stars", f"Rated {SITE['rating']}★ on Google", f"Trusted by {SITE['reviews']}+ happy customers in Vadodara."),
     ]
@@ -446,7 +444,7 @@ def contact_card(root):
         if href:
             items += f'<li><a class="cc-row" href="{href}"{target}>{inner}<i class="bi bi-arrow-up-right cc-go" aria-hidden="true"></i></a></li>'
         else:
-            items += f'<li><div class="cc-row">{inner}<span class="cc-open">Open today</span></div></li>'
+            items += f'<li><div class="cc-row">{inner}</div></li>'
     return f"""<div class="contact-card">
   <div class="cc-head">
     <span class="brand-mark"><img src="{root}assets/img/logo.svg" width="44" height="44" alt="" loading="lazy"></span>
@@ -512,7 +510,7 @@ def build_home():
     faqs = [
         ("Which areas of Vadodara do you serve?", "We serve all of Vadodara, including Gotri, Laxmipura, Sevasi, Bhayli, Vasna Road, Atladra, Akota, Alkapuri, Old Padra Road, Subhanpura, Gorwa, Fatehgunj, Nizampura, Chhani, Sama, Karelibaug, Manjalpur and Waghodia Road."),
         ("What is your AC repair charge?", "The charge depends on the fault and any parts needed. Our technician inspects the AC and tells you the exact cost before starting any work."),
-        ("Do you work on Sundays?", "Yes. We are open all 7 days, from 9 AM to 11 PM."),
+        ("How late are you open?", "We are open until 11 PM, so evening visits after work are possible."),
         ("Which AC brands do you service?", "We service and repair all major brands, including LG, Samsung, Voltas, Daikin, Blue Star, Hitachi, Carrier, Lloyd, Panasonic, Godrej, Whirlpool and O General."),
         ("How do I book an AC service?", f"Call or WhatsApp us at {SITE['phone_display']}, or use the booking form on our contact page. We'll confirm a time that suits you."),
     ]
@@ -526,11 +524,11 @@ def build_home():
       <div class="col-lg-7">
         <span class="badge-rating"><i class="bi bi-star-fill"></i> {SITE['rating']} rating · {SITE['reviews']}+ Google reviews</span>
         <h1>AC Repair &amp; Service in Vadodara</h1>
-        <p class="lead">Same-day AC repair, servicing, AMC, gas refilling and installation for homes and businesses across Vadodara. All brands. Upfront pricing. Open 7 days until 11 PM.</p>
+        <p class="lead">Same-day AC repair, servicing, AMC, gas refilling and installation for homes and businesses across Vadodara. All brands. Upfront pricing. Open until 11 PM.</p>
         <ul class="hero-points">
           <li><i class="bi bi-check-circle-fill"></i> Upfront quote before work</li>
           <li><i class="bi bi-check-circle-fill"></i> Split, window &amp; inverter ACs</li>
-          <li><i class="bi bi-check-circle-fill"></i> Service warranty on work</li>
+          <li><i class="bi bi-check-circle-fill"></i> Open until 11 PM</li>
         </ul>
         <div class="d-flex gap-2 flex-wrap">
           <a class="btn btn-warning btn-lg fw-semibold" href="tel:{SITE['phone_tel']}"><i class="bi bi-telephone-fill"></i> Call {SITE['phone_display']}</a>
@@ -616,7 +614,7 @@ def build_service(s):
       <aside class="col-lg-4">
         <div class="side-box side-sticky">
           <p class="h5">Book {esc(s['name'])}</p>
-          <p class="mb-3">Same-day visits across Vadodara. Open 7 days until 11 PM.</p>
+          <p class="mb-3">Same-day visits across Vadodara. Open until 11 PM.</p>
           <a class="btn btn-primary w-100 mb-2" href="tel:{SITE['phone_tel']}"><i class="bi bi-telephone-fill"></i> {SITE['phone_display']}</a>
           <a class="btn btn-success w-100 mb-3" href="{wa_link('Hi Krishna Aircons, I need ' + s['name'] + '.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
           <p class="h6">Other services</p>
@@ -788,11 +786,10 @@ def build_about():
         </ul>
         <h2>Our promise</h2>
         <ul class="check-list">
-          <li>On-time visits, 7 days a week, until 11 PM</li>
+          <li>Visits until 11 PM</li>
           <li>Upfront, transparent pricing</li>
-          <li>Genuine spare parts and correct refrigerant</li>
+          <li>The correct refrigerant for your AC</li>
           <li>A clean work area: we cover your walls and floor</li>
-          <li>A service warranty on our work</li>
         </ul>
       </div>
       <aside class="col-lg-5">
@@ -818,7 +815,7 @@ def build_contact():
     root = root_for(path)
     crumbs = [("Home", ""), ("Contact", path)]
     title = "Contact Krishna Aircons | Book AC Repair & Service in Vadodara"
-    meta = f"Book AC repair or service in Vadodara. Call {SITE['phone_display']}, WhatsApp us or visit our shop on Laxmipura Road, Gotri (opp. Aashray Hospital). Open 7 days, 9 AM–11 PM."
+    meta = f"Book AC repair or service in Vadodara. Call {SITE['phone_display']}, WhatsApp us or visit our shop on Laxmipura Road, Gotri (opp. Aashray Hospital). Open until 11 PM."
     schemas = [business_schema(), breadcrumb_schema(crumbs)]
     svc_opts = "".join(f"<option>{s['name']}</option>" for s in SERVICES)
     area_opts = "".join(f"<option>{a['name']}</option>" for a in AREAS) + "<option>Other area</option>"
@@ -838,8 +835,10 @@ def build_contact():
             <div class="col-sm-6 mb-3"><label class="form-label" for="fArea">Area</label><select class="form-select" id="fArea" name="area">{area_opts}</select></div>
           </div>
           <div class="mb-3"><label class="form-label" for="fMsg">Problem / preferred time</label><textarea class="form-control" id="fMsg" name="message" rows="3"></textarea></div>
+          <div class="d-none" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="btn btn-success btn-lg w-100" type="submit"><i class="bi bi-whatsapp"></i> Send booking on WhatsApp</button>
-          <p class="form-error text-danger small mt-2 d-none" role="alert">Please enter your name and phone number.</p>
+          <p class="small text-muted mt-2 mb-0">We save these details only to contact you about your booking.</p>
+          <p class="form-error text-danger small mt-2 d-none" role="alert">Please enter your name and a 10-digit phone number.</p>
         </form>
       </div>
       <div class="col-lg-6">

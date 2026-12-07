@@ -17,10 +17,7 @@ SITE = {
     "region": "Gujarat",
     "postal": "390021",
     "country": "IN",
-    "hours_display": "Open all 7 days · 9:00 AM – 11:00 PM",
-    "hours_schema": "Mo-Su 09:00-23:00",
-    "opens": "09:00",
-    "closes": "23:00",
+    "hours_display": "Open until 11 PM",
     "rating": "5.0",
     "reviews": "142",
     "founded": "2025-07-11",
@@ -72,7 +69,6 @@ SERVICES = [
             ("How much does AC repair cost in Vadodara?", "The cost depends on the fault. A capacitor or sensor change costs much less than a compressor or PCB repair. We always quote before starting work."),
             ("Do you provide same-day AC repair?", "Yes. For most areas of Vadodara, including Gotri, Laxmipura, Sevasi, Alkapuri, Akota and Vasna Road, we can usually visit the same day you call."),
             ("Which AC brands do you repair?", "We repair all major brands: LG, Samsung, Voltas, Daikin, Blue Star, Hitachi, Carrier, Lloyd, Panasonic, Godrej, Whirlpool, O General and others. Split, window and inverter models are all covered."),
-            ("Do you give a warranty on AC repair?", "Yes. Our repair work comes with a service warranty. Replaced spare parts are covered by their own warranty. Your technician will tell you the exact warranty period for your job."),
         ],
     },
     {
@@ -117,10 +113,10 @@ SERVICES = [
         "name": "AC AMC",
         "icon": "bi-calendar-check",
         "title": "AC AMC in Vadodara | Annual Maintenance Contract for Home & Office",
-        "meta": "AC AMC (annual maintenance contract) in Vadodara for homes, offices & shops. Scheduled servicing, priority breakdown support, discounted repairs.",
+        "meta": "AC AMC (annual maintenance contract) in Vadodara for homes, offices & shops. Scheduled servicing, priority breakdown support.",
         "h1": "AC AMC in Vadodara",
         "lead": "An annual maintenance contract that keeps your ACs serviced on schedule, with priority breakdown support when you need it most.",
-        "short": "An annual maintenance contract with scheduled servicing, priority breakdown visits and discounted repairs for homes and businesses.",
+        "short": "An annual maintenance contract with scheduled servicing and priority breakdown visits for homes and businesses.",
         "intro": [
             "An <strong>AC AMC in Vadodara</strong> from Krishna Aircons removes the worry of looking after your air conditioners. We plan your services in advance, remind you before each visit and give AMC customers priority when a breakdown happens. This matters most in May and June, when every technician in the city is busy.",
             "We design AMC plans for single homes, housing societies, offices, clinics, hospitals, restaurants, shops and showrooms. The number of service visits depends on how many hours your ACs run. Your contract lists exactly what is included, so there are no surprises.",
@@ -129,7 +125,6 @@ SERVICES = [
         "list": [
             "Scheduled preventive services (2, 3 or 4 visits a year)",
             "Priority breakdown visits for AMC customers",
-            "Discounted labour on repairs during the contract",
             "Free gas pressure check at every service",
             "One point of contact for all your ACs",
             "Service record kept for every unit",
@@ -143,9 +138,9 @@ SERVICES = [
             ("Priority support", "Breakdown? AMC customers move to the front of the queue."),
         ],
         "faqs": [
-            ("What is an AC AMC?", "An AC AMC (Annual Maintenance Contract) is a yearly service plan. For a fixed fee, we carry out scheduled preventive services on your ACs and give you priority support and discounted labour for repairs during the year."),
+            ("What is an AC AMC?", "An AC AMC (Annual Maintenance Contract) is a yearly service plan. For a fixed fee, we carry out scheduled preventive services on your ACs and give you priority support during the year."),
             ("How much does an AC AMC cost in Vadodara?", "The cost depends on how many ACs you have, their type (split, window, cassette) and how many services you need a year. Call or WhatsApp us with these details for a quick written quote."),
-            ("Are spare parts included in the AMC?", "Our standard AMC covers servicing and labour. Spare parts and gas refilling are charged separately at a discounted rate. Comprehensive plans that include parts are available on request."),
+            ("Are spare parts included in the AMC?", "It depends on the plan. Your written quote lists exactly what is included before you agree to anything."),
             ("Is AMC worth it for a home with 2–3 ACs?", "Usually, yes. You get the same scheduled servicing at a lower total cost than booking each visit separately, plus priority help during the summer rush."),
         ],
     },
@@ -358,9 +353,9 @@ AREAS = [
         "slug": "laxmipura", "name": "Laxmipura",
         "intro": [
             "Krishna Aircons is located right on Laxmipura Road, opposite Aashray Hospital. For residents of Laxmipura, that means you can walk in, call, or WhatsApp us and get a technician to your home with almost no waiting time. We have served many families and shops in Laxmipura since we opened in July 2025.",
-            "Laxmipura has a mix of older societies with window ACs and newer apartments with inverter split ACs. We handle both, from replacing a capacitor on an old window AC to repairing the PCB of a modern inverter unit, and keep common spare parts in stock to finish most jobs in one visit.",
+            "Laxmipura has a mix of older societies with window ACs and newer apartments with inverter split ACs. We handle both, from replacing a capacitor on an old window AC to repairing the PCB of a modern inverter unit.",
         ],
-        "highlights": ["Walk-in shop on Laxmipura Road (opp. Aashray Hospital)", "Common spare parts kept in stock for one-visit repairs", "Window AC and inverter AC specialists"],
+        "highlights": ["Walk-in shop on Laxmipura Road (opp. Aashray Hospital)", "Repair, servicing and installation from one local team", "Window AC and inverter AC specialists"],
         "nearby": ["gotri", "subhanpura", "gorwa", "sevasi"],
         "faqs": [
             ("Can I visit your shop in Laxmipura?", "Yes. Our shop is on Laxmipura Road, opposite Aashray Hospital. You can visit or call before coming."),
@@ -386,12 +381,12 @@ AREAS = [
         "slug": "bhayli", "name": "Bhayli",
         "intro": [
             "Bhayli, on the western edge of Vadodara near the Bhayli railway station, has seen a big wave of new high-rise apartments and gated townships. Krishna Aircons serves Bhayli regularly for AC installation, servicing, repair and gas refilling.",
-            "High-rise flats need careful work on outdoor units fitted on balconies or ledges. Our technicians are trained to work safely at height and to route copper pipes neatly in modern apartments. We also help new Bhayli residents with first-time installation for ACs bought online.",
+            "High-rise flats need careful work on outdoor units fitted on balconies or ledges. We plan the unit position and the copper pipe route with you before fitting. We also help new Bhayli residents with first-time installation for ACs bought online.",
         ],
         "highlights": ["Experienced with high-rise balcony outdoor units", "First-time installation for new flats", "Regular service visits to Bhayli townships"],
         "nearby": ["sevasi", "vasna-road", "atladra", "tandalja"],
         "faqs": [
-            ("Do you install ACs in high-rise flats in Bhayli?", "Yes. We install split ACs in high-rise apartments, including outdoor units on balconies and ledges, using proper safety practice."),
+            ("Do you install ACs in high-rise flats in Bhayli?", "Yes. We install split ACs in high-rise apartments, including outdoor units on balconies and ledges. Share photos on WhatsApp so we can check access first."),
             ("Do you cover the whole Bhayli area?", "Yes. We cover Bhayli and its new townships, along with the nearby Vasna-Bhayli Road and Sevasi areas."),
             ("Can you help with gas refilling in Bhayli?", "Yes. We find and fix leaks first, then charge the correct gas so the cooling lasts."),
         ],
@@ -540,14 +535,14 @@ AREAS = [
         "slug": "chhani", "name": "Chhani",
         "intro": [
             "Chhani, in north Vadodara near the Chhani Jakat Naka area, has many residential societies and new apartment projects. Krishna Aircons provides AC repair, servicing, gas refilling and installation for homes in Chhani.",
-            "New apartments in Chhani often need first-time installations, while established societies need regular servicing and repairs. We cover both, with clear pricing and a service warranty on our work.",
+            "New apartments in Chhani often need first-time installations, while established societies need regular servicing and repairs. We cover both, with clear pricing before work starts.",
         ],
-        "highlights": ["Installation for new apartments", "Clear, upfront pricing", "Service warranty on our work"],
+        "highlights": ["Installation for new apartments", "Clear, upfront pricing", "Cooling tested before we leave"],
         "nearby": ["nizampura", "sama", "gorwa", "fatehgunj"],
         "faqs": [
             ("Do you provide AC repair in Chhani?", "Yes. We provide AC repair, servicing, gas refilling and installation in Chhani."),
             ("Do you install ACs bought online in Chhani?", "Yes. We install ACs of all brands, whether bought online or from a store."),
-            ("Do you give a warranty?", "Yes. Our work comes with a service warranty, and spare parts carry their own warranty."),
+            ("Will I know the cost before work starts?", "Yes. We inspect the AC first and tell you the cost before starting."),
         ],
     },
     {

@@ -1,0 +1,34 @@
+# The only place on this site where PHP may run, and only these four files.
+RewriteEngine On
+RewriteRule ^(config|db|auth)\.php$ - [F,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://krishnaaircons.com/leads/$1 [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} ^krishnaaircons\.com$ [NC]
+RewriteRule ^(.*)$ https://krishnaaircons.com/leads/$1 [R=301,L]
+RewriteRule ^$ /leads/login.php [R=302,L]
+
+<FilesMatch ".+">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(login|logout|dashboard|track)\.php$">
+  Require all granted
+</FilesMatch>
+<FilesMatch "^(style\.css|tracking-snippet\.js)$">
+  Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>
+<IfModule LiteSpeed>
+  CacheDisable public /
+</IfModule>

@@ -8,11 +8,13 @@
     e.preventDefault();
     var f = form.elements;
     var err = form.querySelector('.form-error');
-    if (!f.name.value.trim() || !f.phone.value.trim()) {
+    var digits = f.phone.value.replace(/\D/g, '').length;
+    if (!f.name.value.trim() || digits < 10 || digits > 13) {
       err.classList.remove('d-none');
       return;
     }
     err.classList.add('d-none');
+    form.dispatchEvent(new Event('booking:valid'));
     var msg = 'Hi Krishna Aircons, I want to book a service.\n' +
       'Name: ' + f.name.value.trim() + '\n' +
       'Phone: ' + f.phone.value.trim() + '\n' +

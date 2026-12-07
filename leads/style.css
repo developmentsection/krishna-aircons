@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#14212d;background:#fff}
+h1{margin:0;color:#14212d;font-size:2rem;line-height:1.1;font-weight:800}
+a{color:#0b5ed7}p{margin:0 0 14px}
+:focus-visible{outline:3px solid #14212d;outline-offset:2px}
+header{background:#edf3fb;padding:20px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#14212d}header p{margin:0}
+main{padding:24px clamp(16px,4vw,40px) 60px}
+button{font:inherit;font-weight:650;min-height:48px;padding:8px 22px;border:2px solid #14212d;border-radius:10px;background:#14212d;color:#fff;cursor:pointer}button:hover{background:#0b5ed7}
+button.plain{background:#fff;color:#14212d;min-height:40px;padding:4px 14px}button.plain:hover{background:#edf3fb}
+.ranges{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:20px}.ranges a{padding:6px 0;text-decoration:none;font-weight:600}.ranges [aria-current]{color:#14212d;box-shadow:inset 0 -3px #0b5ed7}
+.totals{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border:1px solid #cfdae6;border-radius:12px;overflow:hidden}
+.totals a{display:block;height:100%;padding:14px 18px;text-decoration:none;color:#14212d}.totals a:hover,.totals [aria-current]{background:#edf3fb}.totals b{display:block;font-size:2rem;line-height:1.1;color:#14212d;font-variant-numeric:tabular-nums}
+.note{max-width:46em}.empty{padding:32px 0;font-size:1.25rem;color:#14212d}
+.scroll{overflow-x:auto}table{width:100%;min-width:860px;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid #cfdae6;overflow-wrap:anywhere}thead th{color:#14212d;border-bottom:2px solid #14212d}.time{white-space:nowrap}
+.pages{display:flex;gap:20px;margin-top:20px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.login{max-width:380px;margin:10vh auto 0}.login label{display:block;font-weight:600;margin:16px 0 5px;color:#14212d}.login input{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #7b8b9a;border-radius:8px;font:inherit}.login button{width:100%;margin-top:22px}
+.error{border:2px solid #b3261e;border-radius:8px;padding:10px 14px;color:#8c1d18}
