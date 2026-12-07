@@ -316,6 +316,7 @@ def footer(root):
   <div class="footer-bottom">
     <div class="container d-md-flex justify-content-between align-items-center text-center text-md-start">
       <p class="mb-2 mb-md-0">&copy; <span id="year">{date.today().year}</span> Krishna Aircons, Vadodara. All rights reserved.</p>
+      <p class="footer-credit mb-2 mb-md-0"><a href="https://apfpsolutions.com/" target="_blank" rel="noopener">Designed &amp; developed by APFP Universal</a></p>
       <ul class="footer-bottom-links">
         <li><a href="{root}about/">About</a></li>
         <li><a href="{root}blog/">Blog</a></li>

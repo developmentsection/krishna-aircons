@@ -281,3 +281,4 @@ a.cc-row:hover .cc-go { color: var(--brand); }
 .side-links a { display: inline-flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
 .side-links a i { flex: none; margin-top: 2px; color: var(--brand); }
 .site-header { z-index: 1030; }
+.footer-credit a:hover { color: #ffc107; }
