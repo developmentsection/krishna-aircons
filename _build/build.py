@@ -4,6 +4,7 @@ Static site generator for krishnaaircons.com
 Usage (from the project root):   python3 _build/build.py
 Writes all HTML pages + sitemap.xml + robots.txt into the project root.
 """
+import hashlib
 import html
 import json
 import os
@@ -21,6 +22,12 @@ BI_CSS = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-ico
 
 AREA_BY_SLUG = {a["slug"]: a for a in AREAS}
 SITEMAP = []  # (path, priority)
+
+
+def ver(path):
+    """Changes when the file changes, so browsers fetch the new copy."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 def esc(s):
@@ -194,11 +201,14 @@ def head(title, meta, path, root, schemas, og_type="website"):
 <meta name="twitter:description" content="{esc(meta)}">
 <meta name="theme-color" content="#0b5ed7">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="{root}assets/img/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="{BS_CSS}">
 <link rel="stylesheet" href="{BI_CSS}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{BI_CSS}"></noscript>
-<link rel="stylesheet" href="{root}assets/css/style.css">
+<link rel="stylesheet" href="{root}assets/css/style.css?v={ver('assets/css/style.css')}">
 {chr(10).join(ld(s) for s in schemas)}
 </head>
 <body>
@@ -219,7 +229,7 @@ def header(root, active=""):
     <ul class="topbar-list">
       <li><i class="bi bi-geo-alt-fill"></i> Laxmipura Road, Gotri, Vadodara</li>
       <li><i class="bi bi-clock-fill"></i> {SITE['hours_display']}</li>
-      <li class="d-none d-lg-flex"><a href="mailto:{SITE['email']}"><i class="bi bi-envelope-fill"></i> {SITE['email']}</a></li>
+      <li class="topbar-email"><a href="mailto:{SITE['email']}"><i class="bi bi-envelope-fill"></i> {SITE['email']}</a></li>
     </ul>
     <div class="d-flex align-items-center gap-3">
       <a class="topbar-rating" href="{SITE['review_url']}" target="_blank" rel="noopener"><i class="bi bi-star-fill"></i> {SITE['rating']} · {SITE['reviews']}+ Google Reviews</a>
@@ -331,7 +341,7 @@ def footer(root):
   <a href="{wa_link()}" class="cta-wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
 </div>
 <script src="{BS_JS}" defer></script>
-<script src="{root}assets/js/main.js" defer></script>
+<script src="{root}assets/js/main.js?v={ver('assets/js/main.js')}" defer></script>
 </body>
 </html>
 """
@@ -410,8 +420,8 @@ def why_us():
 
 
 REVIEWS = [
-    ("Abhishek Bakshi", "Best and quick service. Solved my problem in 40 minutes, at a very reasonable price."),
-    ("Sandeep Singhvi", "Service and work is very good. Technicians are very cooperative."),
+    ("Abhishek Bakshi", "Best and quick service solved my problem in 40 min and very reasonable price"),
+    ("Sandeep Singhvi", "Service and work is very good.technicians are very co operative."),
     ("Param Bhatt", "Very good experience with the service providers."),
 ]
 
